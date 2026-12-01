@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import { users, User } from '../data/users';
-import { createSecureSession, removeSecureSession, isSessionValid, getSessionUserData } from '../utils/authToken';
+import { saveSession, clearSession, getSessionUsername } from '../utils/session';
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -21,40 +21,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [userMunicipio, setUserMunicipio] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Check if user is already logged in using secure session
+  // Restore the session from a previous page load, if any
   useEffect(() => {
-    const checkAuthStatus = async () => {
-      try {
-        // Get session data with verification
-        if (isSessionValid()) {
-          const userData = getSessionUserData();
-          
-          if (userData) {
-            // Find the full user from our users array using the username
-            const fullUser = users.find(user => user.username === userData.username);
-            
-            if (fullUser) {
-              setUser(fullUser);
-              setIsAuthenticated(true);
-              setUserRegion(userData.region.id);
-              setUserMunicipio(userData.municipio);
-            } else {
-              // If user not found in our data (perhaps data changed), clear session
-              removeSecureSession();
-            }
-          }
-        }
-      } catch (error) {
-        console.error('Error checking authentication status:', error);
-        // Clear potentially corrupted session
-        removeSecureSession();
-      } finally {
-        // Set loading to false whether we found a user or not
-        setLoading(false);
+    const username = getSessionUsername();
+    if (username) {
+      const fullUser = users.find(u => u.username === username);
+      if (fullUser) {
+        setUser(fullUser);
+        setIsAuthenticated(true);
+        setUserRegion(fullUser.region.id);
+        setUserMunicipio(fullUser.municipio);
+      } else {
+        // User no longer exists in the demo data
+        clearSession();
       }
-    };
-    
-    checkAuthStatus();
+    }
+    setLoading(false);
   }, []);
 
   const login = (username: string, password: string): boolean => {
@@ -63,13 +45,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     );
 
     if (foundUser) {
-      // Create secure session with all user data
-      createSecureSession(
-        foundUser.username,
-        foundUser.municipio,
-        foundUser.region
-      );
-      
+      saveSession(foundUser.username);
+
       // Update application state
       setUser(foundUser); // Keep the full user object in memory
       setIsAuthenticated(true);
@@ -86,7 +63,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsAuthenticated(false);
     setUserRegion(null);
     setUserMunicipio(null);
-    removeSecureSession();
+    clearSession();
   };
 
   return (

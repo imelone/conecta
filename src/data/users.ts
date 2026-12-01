@@ -17,7 +17,7 @@ export interface User {
 export const users: User[] = [
   {
     username: "chiclana",
-    password: "password1",
+    password: "CADvjBuqs9KGcKwd",
     region: {
       id: 1,
       name: "Chiclana de Segura"
@@ -26,7 +26,7 @@ export const users: User[] = [
   },
   {
     username: "santa_elena",
-    password: "password2",
+    password: "vrabhH7RtKQAxYTx",
     region: {
       id: 2,
       name: "Santa Elena"
@@ -35,7 +35,7 @@ export const users: User[] = [
   },
   {
     username: "carboneros",
-    password: "password3",
+    password: "9f3eaa8wS4PYjFDu",
     region: {
       id: 3,
       name: "Carboneros"
@@ -44,7 +44,7 @@ export const users: User[] = [
   },
   {
     username: "admin",
-    password: "admin123",
+    password: "wsVKYvW7y5k8a3Tz",
     region: {
       id: 0,
       name: "Todos"

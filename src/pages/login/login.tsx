@@ -63,21 +63,6 @@ const Login: React.FC = () => {
           
           <button type="submit" className="login-button">Iniciar Sesión</button>
         </form>
-        
-        <div className="login-info">
-          <p><strong>Nota:</strong> Inicia sesión con uno de los siguientes usuarios para acceder a datos específicos de municipios:</p>
-          <ul>
-            <li>Usuario: <code>chiclana</code>, Municipio: Chiclana de Segura</li>
-            <li>Usuario: <code>santa_elena</code>, Municipio: Santa Elena</li>
-            <li>Usuario: <code>carboneros</code>, Municipio: Carboneros</li>
-            <li>Usuario: <code>admin</code>, Acceso: Todos los municipios</li>
-          </ul>
-          <p>Contraseñas:</p>
-          <ul>
-            <li>Para usuarios de municipios: <code>password1</code>, <code>password2</code>, <code>password3</code> respectivamente</li>
-            <li>Para usuario administrador: <code>admin123</code></li>
-          </ul>
-        </div>
       </div>
     </div>
   );

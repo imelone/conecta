@@ -75,15 +75,3 @@
   border-radius: 4px;
   font-size: 0.9rem;
 }
-
-.login-info {
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eee;
-  font-size: 0.9rem;
-}
-
-.login-info ul {
-  margin: 0.5rem 0;
-  padding-left: 1.5rem;
-}
